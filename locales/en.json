@@ -12,7 +12,9 @@
         "log_progress_val": "Type `$<goal> <amount> [@<user>]` directly in the chat!\n**Example:** `$steps 5000` or for someone else `$books 1 @User`\nOr use slash command: `/add <goal> <amount> [@<user>]`.",
         "set_reminders": "3. Set Reminders",
         "set_reminders_val": "Use `/notify <goal>` to set up recurring DMs so you never forget to update your progress!",
-        "footer": "Tip: You can use $help or /help to see this message again."
+        "footer": "Tip: You can use $help or /help to see this message again.",
+        "wrapped": "4. Yearly Summary (Wrapped)",
+        "wrapped_val": "Use `/wrapped` in a goal's channel (or `/wrapped <goal>` anywhere) to see your yearly summary!"
     },
     "notify": {
         "days_map": [
@@ -47,7 +49,43 @@
         ],
         "days_select": {
             "placeholder_empty": "Select days of the week...",
-            "placeholder_current": "Current: {days} (Click to change)"
+            "placeholder_current": "Current: %{days} (Click to change)"
+        }
+    },
+    "wrapped": {
+        "title": "🎁 %{year} Wrapped — %{goal}",
+        "description": "Yearly progress recap for %{user} in **%{goal}** (%{year}):",
+        "all_time_sub": "-# All-time: **%{total}**",
+        "field_total": "📊 Total (%{year})",
+        "field_rank": "🏆 Server Rank",
+        "field_rank_val": "**#%{rank}** of %{participants}\n(%{share}% of server)",
+        "field_streak": "🔥 Best Streak",
+        "field_streak_val": "**%{days}** days",
+        "field_activity": "📅 Activity",
+        "field_activity_val": "**%{days}** active days\n%{entries} logs (avg %{avg}/day)",
+        "field_best_month": "⭐ Best Month",
+        "field_best_month_val": "**%{month}**\n(%{total})",
+        "field_best_day": "⚡ Best Day",
+        "field_best_day_val": "**%{total}**\n(%{date})",
+        "footer": "AchieveItTogether • %{year} Summary",
+        "not_found": "Goal **%{goal}** does not exist on this server.",
+        "wrong_channel": "Goal **%{goal}** is locked to <#%{channel}>. Use `/wrapped` in that channel.",
+        "no_channel_goal": "No goal is assigned to this channel. Use `/wrapped <goal>` instead.",
+        "multiple_channel_goals": "Multiple goals are assigned to this channel (%{goals}). Please specify one with `/wrapped <goal>`.",
+        "no_progress": "%{user} hasn't logged any progress for **%{goal}** in %{year} yet!",
+        "months": {
+            "1": "January",
+            "2": "February",
+            "3": "March",
+            "4": "April",
+            "5": "May",
+            "6": "June",
+            "7": "July",
+            "8": "August",
+            "9": "September",
+            "10": "October",
+            "11": "November",
+            "12": "December"
         }
     }
 }

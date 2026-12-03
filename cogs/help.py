@@ -39,6 +39,7 @@ class Help(commands.Cog):
         embed.add_field(
             name=get_text(locale, "help.set_reminders"), value=get_text(locale, "help.set_reminders_val"), inline=False
         )
+        embed.add_field(name=get_text(locale, "help.wrapped"), value=get_text(locale, "help.wrapped_val"), inline=False)
         embed.set_footer(text=get_text(locale, "help.footer"))
 
         return embed

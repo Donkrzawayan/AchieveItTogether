@@ -12,7 +12,9 @@
         "log_progress_val": "Wpisz `$<cel> <ilość> [@<użytkownik>]` bezpośrednio na czacie!\n**Przykład:** `$steps 5000` lub dla kogoś `$ksiazki 1 @User`\nAlbo użyj komendy: `/add <cel> <ilość> [@<użytkownik>]`.",
         "set_reminders": "3. Ustaw przypomnienia",
         "set_reminders_val": "Użyj `/notify <cel>`, aby ustawić cykliczne powiadomienia DM, dzięki czemu nigdy nie zapomnisz o celu!",
-        "footer": "Wskazówka: Użyj $help lub /help, aby zobaczyć tę wiadomość ponownie."
+        "footer": "Wskazówka: Użyj $help lub /help, aby zobaczyć tę wiadomość ponownie.",
+        "wrapped": "4. Podsumowanie roku (Wrapped)",
+        "wrapped_val": "Użyj `/wrapped` na kanale celu (lub `/wrapped <cel>` na dowolnym kanale), aby zobaczyć roczne podsumowanie!"
     },
     "notify": {
         "days_map": [
@@ -47,7 +49,43 @@
         ],
         "days_select": {
             "placeholder_empty": "Wybierz dni tygodnia...",
-            "placeholder_current": "Obecnie: {days} (Kliknij, aby zmienić)"
+            "placeholder_current": "Obecnie: %{days} (Kliknij, aby zmienić)"
+        }
+    },
+    "wrapped": {
+        "title": "🎁 %{year} Wrapped — %{goal}",
+        "description": "Podsumowanie roku %{year} dla %{user} w celu **%{goal}**:",
+        "all_time_sub": "-# Łącznie od początku: **%{total}**",
+        "field_total": "📊 Wynik (%{year})",
+        "field_rank": "🏆 Miejsce na serwerze",
+        "field_rank_val": "**#%{rank}** z %{participants}\n(%{share}% wyniku serwera)",
+        "field_streak": "🔥 Najdłuższa seria",
+        "field_streak_val": "**%{days}** dni",
+        "field_activity": "📅 Aktywność",
+        "field_activity_val": "**%{days}** aktywnych dni\n%{entries} wpisów (śr. %{avg}/dzień)",
+        "field_best_month": "⭐ Najlepszy miesiąc",
+        "field_best_month_val": "**%{month}**\n(%{total})",
+        "field_best_day": "⚡ Najlepszy dzień",
+        "field_best_day_val": "**%{total}**\n(%{date})",
+        "footer": "AchieveItTogether • Podsumowanie %{year}",
+        "not_found": "Cel **%{goal}** nie istnieje na tym serwerze.",
+        "wrong_channel": "Cel **%{goal}** jest przypisany do kanału <#%{channel}>. Użyj `/wrapped` na tamtym kanale.",
+        "no_channel_goal": "Do tego kanału nie jest przypisany żaden cel. Użyj `/wrapped <cel>`.",
+        "multiple_channel_goals": "Do tego kanału przypisano wiele celów (%{goals}). Wybierz konkretny: `/wrapped <cel>`.",
+        "no_progress": "%{user} nie ma jeszcze żadnych postępów w celu **%{goal}** w %{year} roku!",
+        "months": {
+            "1": "Styczeń",
+            "2": "Luty",
+            "3": "Marzec",
+            "4": "Kwiecień",
+            "5": "Maj",
+            "6": "Czerwiec",
+            "7": "Lipiec",
+            "8": "Sierpień",
+            "9": "Wrzesień",
+            "10": "Październik",
+            "11": "Listopad",
+            "12": "Grudzień"
         }
     }
 }

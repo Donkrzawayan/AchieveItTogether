@@ -1,10 +1,11 @@
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta, timezone
 from typing import Optional, Sequence
-from sqlalchemy import delete, or_, select, func, update
-from sqlalchemy.orm import selectinload
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from database.models import Milestone, Reminder, User, Goal, Progress
+from sqlalchemy import delete, func, or_, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from database.models import Goal, Milestone, Progress, Reminder, User
 
 
 class GoalRepository:
@@ -149,3 +150,32 @@ class GoalRepository:
         stmt = delete(Reminder).where((Reminder.goal_id == goal_id) & (Reminder.user_id == user_id))
         result = await self.session.execute(stmt)
         return result.rowcount > 0
+
+    async def get_goals_by_channel(self, guild_id: int, channel_id: int) -> Sequence[Goal]:
+        stmt = select(Goal).where((Goal.guild_id == guild_id) & (Goal.channel_id == channel_id))
+        result = await self.session.execute(stmt)
+        return result.scalars().all()
+
+    async def get_available_goals_for_channel(self, guild_id: int, channel_id: int | None) -> Sequence[Goal]:
+        stmt = (
+            select(Goal)
+            .where((Goal.guild_id == guild_id) & or_(Goal.channel_id == channel_id, Goal.channel_id.is_(None)))
+            .order_by(Goal.name.asc())
+        )
+        result = await self.session.execute(stmt)
+        return result.scalars().all()
+
+    async def get_goal_progress_for_year(self, goal_id: int, year: int) -> Sequence[Progress]:
+        start_of_year = datetime(year, 1, 1, tzinfo=UTC)
+        start_of_next_year = datetime(year + 1, 1, 1, tzinfo=UTC)
+        stmt = (
+            select(Progress)
+            .where(
+                (Progress.goal_id == goal_id)
+                & (Progress.timestamp >= start_of_year)
+                & (Progress.timestamp < start_of_next_year)
+            )
+            .order_by(Progress.timestamp.asc())
+        )
+        result = await self.session.execute(stmt)
+        return result.scalars().all()
