@@ -76,7 +76,7 @@ tmux new-session -d -s bot_session 'python main.py'
 ```
 (To view the logs later, use `tmux attach -t bot_session`. To detach, press `Ctrl+B, D`.)
 
-## Backups (`Backup-Db.ps1`)
+## Backups (`backup-db.sh` and `Backup-Db.ps1`)
 
 Because the bot uses SQLite, the database is stored in a single file (`achievebot.db`).  
-To perform safe remote backups use the included PowerShell script (`Backup-Db.ps1`) from local Windows machine.
+To perform safe remote backups use the included Bash (`backup-db.sh`) or PowerShell script (`Backup-Db.ps1`) from local machine.
